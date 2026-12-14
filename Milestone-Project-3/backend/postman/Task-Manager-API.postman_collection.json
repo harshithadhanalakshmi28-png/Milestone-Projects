@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Task Management System API",
+    "description": "API collection for testing the Task Management System built with Node.js, Express, and MongoDB.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": "REPLACE_WITH_TASK_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Welcome",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Project Documentation\",\n  \"description\": \"Prepare the task manager project documentation\",\n  \"status\": \"Pending\",\n  \"priority\": \"High\",\n  \"dueDate\": \"2026-12-20\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get Task By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Completed\",\n  \"priority\": \"Medium\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Filter Tasks By Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Pending"
+      }
+    },
+    {
+      "name": "Filter Tasks By Priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?priority=High"
+      }
+    },
+    {
+      "name": "Search Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?search=MongoDB"
+      }
+    },
+    {
+      "name": "Sort Tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=title"
+      }
+    },
+    {
+      "name": "Task Statistics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/stats"
+      }
+    }
+  ]
+}
